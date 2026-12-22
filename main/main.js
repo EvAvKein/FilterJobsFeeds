@@ -155,6 +155,12 @@
         true,
       ),
     ]),
+    new SiteData("duunitori", [
+      new PageData(
+        "section.grid__cell",
+        "section.grid__cell .job-box",
+      ),
+    ]),
   ];
 
   /**

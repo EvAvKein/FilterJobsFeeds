@@ -11,7 +11,11 @@
 
   "content_scripts": [
     {
-      "matches": ["https://www.linkedin.com/*", "https://wellfound.com/*"],
+      "matches": [
+        "https://www.linkedin.com/*",
+        "https://wellfound.com/*",
+        "https://duunitori.fi/*"
+      ],
       "js": ["main/main.js"],
       "css": ["shared/vars.module.css", "main/main.css"]
     }
