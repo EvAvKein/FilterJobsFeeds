@@ -155,8 +155,8 @@
     importedBlacklist = importedBlacklist.filter((item) => item.trim());
     chrome.storage.sync.set({ blacklist: importedBlacklist });
     blacklist = importedBlacklist;
-    for (let prevElem of elems.blacklistList.children) {
-      prevElem.remove();
+    while (elems.blacklistList.firstChild) {
+      elems.blacklistList.firstChild.remove();
     }
     importedBlacklist.forEach((blacklistedText) => {
       appendBlacklistedElem(blacklistedText);
