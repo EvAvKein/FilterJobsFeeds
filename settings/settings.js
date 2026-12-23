@@ -50,6 +50,7 @@
   /** Saves new blacklisted text by input value & adds to list */
   function saveBlacklistItem() {
     const newBlacklisted = elems.textInput.value;
+    if (!newBlacklisted.trim()) return;
     const blacklistAfterAddition = [...blacklist, newBlacklisted];
 
     chrome.storage.sync.set({ blacklist: blacklistAfterAddition });
@@ -151,6 +152,7 @@
       return;
     }
 
+    importedBlacklist = importedBlacklist.filter((item) => item.trim());
     chrome.storage.sync.set({ blacklist: importedBlacklist });
     blacklist = importedBlacklist;
     for (let prevElem of elems.blacklistList.children) {
