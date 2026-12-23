@@ -198,10 +198,11 @@
   }
 
   /**
-   * Deletes any listing element which contains blacklisted text, updating the filter count of that blacklist
+   * Hides any listing element which contains blacklisted text, updating the filter count of that blacklist
    * @param {PageData} pageData
    */
   function filterListings(pageData) {
+    /** @type {HTMLElement[]} */
     const allListings = Array.from(
       filteringDoc.querySelectorAll(pageData.jobItem),
     );
@@ -209,12 +210,14 @@
     const totalFilteredBefore = totalFiltered;
 
     allListings.forEach((listingElem) => {
+      if (listingElem.style.display === "none") return;
+
       for (const [index, filter] of filters.entries()) {
         if (
           listingElem.textContent &&
           listingElem.textContent.includes(filter.blacklisted)
         ) {
-          listingElem.remove();
+          listingElem.style.setProperty("display", "none", "important"); // Removing the element can break the site (e.g. Wellfound)
 
           totalFiltered++;
           filters[index].removedCount++;
