@@ -7,4 +7,3 @@ Resolve:
 
 - Manual activation cases
 - Disclaimer cases
-- Keyboard activation of import button
