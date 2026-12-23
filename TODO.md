@@ -6,4 +6,3 @@ Add:
 Resolve:
 
 - Manual activation cases
-- Disclaimer cases

@@ -108,18 +108,15 @@
      * @param {string} jobsListSelector The selector for this page's wrapper for job listings. To be watched with a `MutationObserver`
      * @param {string} jobItemSelector The selector for this page's job listings. To be queried and iterated on initial load and list mutations
      * @param {boolean=} manualStart Whether to withhold filtering on this page until the user confirms they're done editing sort/search functionalities (due to unknown/irreconcilable conflicts between extension and site behavior)
-     * @param {string=} disclaimer Disclaimer text to be displayed under the filters list
      */
     constructor(
       jobsListSelector,
       jobItemSelector,
       manualStart,
-      disclaimer,
     ) {
       this.jobsList = jobsListSelector;
       this.jobItem = jobItemSelector;
       this.manualStart = manualStart; // Created due to Wellfound throwing a 404 with a bunch of console errors when changing sort/filter options after the filtering MutationObserver is attached. Wellfound uses NextJS, and my best guess is that the incompatibility has something to do with NextJS's SPA mechanisms
-      this.disclaimer = disclaimer;
     }
   }
 
@@ -249,7 +246,7 @@
       return;
     }
 
-    elems.description.innerText = pageData.disclaimer ?? "";
+    elems.description.innerText = "";
     listObserver?.disconnect();
 
     filterListings(pageData);
