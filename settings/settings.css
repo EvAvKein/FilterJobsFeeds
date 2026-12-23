@@ -113,7 +113,7 @@ li img {
 }
 
 .imageButton:hover img,
-.imageButton:focus img {
+.imageButton:focus-within img {
   opacity: 1;
 }
 
