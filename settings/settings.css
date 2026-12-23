@@ -140,10 +140,9 @@ li img {
   top: 0;
   left: 0;
   z-index: -1;
-  height: 1px;
-  width: 1px;
-  box-sizing: content-box;
-  padding: 0.95em;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
 }
 #fileLoadWrapper button {
   background-color: transparent;
